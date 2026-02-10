@@ -6,7 +6,7 @@ import Signin from "./pages/signin.jsx";
 import Signup from "./pages/signup.jsx";
 import Form from "./pages/form.jsx";
 import Ajout from "./pages/ajout.jsx";
-import Document from "./pages/document.jsx";
+import Profile from './pages/profile.jsx';
 
 export default function App() {
   return (
@@ -32,9 +32,9 @@ export default function App() {
               </HomeLayout>
           }
           />
-          <Route path="/document" element={
+          <Route path="/profile" element={
               <HomeLayout>
-                  <Document />
+                  <Profile />
               </HomeLayout>
           }
           />

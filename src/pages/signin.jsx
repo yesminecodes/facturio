@@ -1,60 +1,127 @@
-import logo from '../assets/facturio.png';
-import connexion from '../assets/connexion.jpg';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export default function Signin() {
-    return (
-        <div className="flex min-h-screen bg-white-50" style={{ fontFamily: 'Inter' }}>
-            <div className="flex flex-col justify-center flex-1 px-8 py-12 sm:px-12 lg:flex-none lg:px-24 xl:px-32">
-                <div className="w-full max-w-sm mx-auto">
-                    <div className="flex items-center">
-                        <img src={logo} alt="Logo" className="h-20 w-20" />
-                        <h3 className="text-[#2C3E50] font-bold text-[40px]" style={{ letterSpacing: '-0.5px', fontFamily: 'Instrument Sans' }}>
-                            Facturio
-                        </h3>
-                    </div>
-                    <h2 className="text-[25px] text-gray-500 tracking-tight">
-                        Content de vous revoir
-                    </h2>
-                    <div className="mt-10">
-                        <form className="space-y-6">
-                            <div>
-                                <label htmlFor="email" className="block text-sm font-semibold text-gray-700">Email</label>
-                                <input
-                                    id="email"
-                                    type="email"
-                                    placeholder="nom@entreprise.fr"
-                                    className="text-black mt-2 block w-full px-4 py-3 border border-gray-200 rounded-2xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#2C3E50] focus:border-transparent outline-none transition-all duration-200 shadow-sm"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="password" className="block text-sm font-semibold text-gray-700">Mot de passe</label>
-                                <input
-                                    id="password"
-                                    type="password"
-                                    placeholder="••••••••"
-                                    className="text-black mt-2 block w-full px-4 py-3 border border-gray-200 rounded-2xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#2C3E50] focus:border-transparent outline-none transition-all duration-200 shadow-sm"
-                                />
-                            </div>
-                            <br/>
-                            <Link to="/form">
-                            <button type="submit" className="w-full py-3 text-sm font-bold text-white bg-[#2C3E50] rounded-2xl active:scale-[0.97] transition-all duration-200 shadow-lg">
-                                Se connecter
-                            </button>
-                            </Link>
-                        </form>
-                        <div className="mt-6 text-center">
-                            <p className="text-sm text-gray-500">
-                                Nouveau ici ?
-                                <a href="/signup" className="ml-1 font-semibold text-[#2C3E50]">Créer un compte gratuitement</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="relative flex-1 hidden lg:block">
-                <img src={connexion} alt="Background" className="absolute inset-0 w-full h-full object-cover" />
-            </div>
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = { email, pass };
+
+    fetch("http://localhost/backend/signin.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status === "success") {
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              id: data.id,
+              nom: data.nom,
+              prenom: data.prenom,
+              email: data.email,
+            }),
+          );
+
+          navigate("/form");
+        } else {
+          setStatus("error");
+          setMessage(data.message || "Email ou mot de passe incorrect");
+        }
+      })
+      .catch(() => {
+        setStatus("error");
+        setMessage("Impossible de contacter le serveur");
+      });
+  };
+
+  return (
+    <div
+      className="bg-[#2C3E50] min-h-screen flex items-center justify-center py-10"
+      style={{ fontFamily: "Inter" }}
+    >
+      <form
+        className="w-full space-y-5 max-w-md mx-auto bg-white p-8 rounded-3xl shadow-xl border border-gray-100 transition-all hover:shadow-2xl"
+        onSubmit={handleSubmit}
+      >
+        <header>
+          <h3 className="text-xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            Se connecter
+          </h3>
+          <p className="text-gray-400 text-sm mt-1">
+            Veuillez remplir vos informations
+          </p>
+        </header>
+
+        <div className="space-y-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-semibold text-gray-700"
+            >
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              placeholder="nom@entreprise.fr"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="text-black mt-2 block w-full px-4 py-3 border border-gray-200 rounded-2xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#2C3E50] outline-none transition-all duration-200 shadow-sm"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-semibold text-gray-700"
+            >
+              Mot de passe
+            </label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              value={pass}
+              onChange={(e) => setPass(e.target.value)}
+              className="text-black mt-2 block w-full px-4 py-3 border border-gray-200 rounded-2xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#2C3E50] outline-none transition-all duration-200 shadow-sm"
+            />
+          </div>
         </div>
-    );
+
+        {message && (
+          <div
+            className={`p-3 rounded-xl text-sm font-medium ${status === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
+          >
+            {message}
+          </div>
+        )}
+
+        <footer className="space-y-4">
+          <button
+            type="submit"
+            className="w-full py-3 text-sm font-bold text-white bg-[#2C3E50] rounded-2xl hover:border-none"
+          >
+            Se connecter
+          </button>
+
+          <div className="text-center">
+            <p className="text-sm text-gray-500">
+              Vous n'avez pas un compte?
+              <Link to="/signup" className="ml-1 font-semibold text-[#2C3E50]">
+                Inscrivez-vous
+              </Link>
+            </p>
+          </div>
+        </footer>
+      </form>
+    </div>
+  );
 }
