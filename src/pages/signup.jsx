@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 /* on peut aussi écrire export const Signup = () => { ... } */
 export default function Signup () {
+=======
+import { Link } from "react-router-dom";
+import { useState } from "react";
+
+export default function Signup() {
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [type, setType] = useState("");
@@ -10,13 +17,20 @@ export default function Signup () {
   const [pass, setPass] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+<<<<<<< HEAD
   const Navigate = useNavigate();
+=======
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const data = { nom, prenom, type, email, pass };
 
+<<<<<<< HEAD
     fetch(`http://localhost/backend/comptes.php`, {
+=======
+    fetch("http://localhost/backend/comptes.php", {
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -26,9 +40,12 @@ export default function Signup () {
         if (data.status === "success") {
           setStatus("success");
           setMessage("Votre inscription est réussie!");
+<<<<<<< HEAD
           setTimeout(() => {
           Navigate("/signin");
           }, 2000);
+=======
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
         } else {
           setStatus("error");
           setMessage(data.message || "Une erreur est survenue");

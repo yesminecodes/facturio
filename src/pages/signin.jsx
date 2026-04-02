@@ -10,16 +10,37 @@ export default function Signin() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+<<<<<<< HEAD
+=======
+    const data = { email, pass };
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
 
     fetch("http://localhost/backend/signin.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+<<<<<<< HEAD
       credentials: "include",
       body: JSON.stringify({ email, pass }),
+=======
+      body: JSON.stringify(data),
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
     })
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "success") {
+<<<<<<< HEAD
+=======
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              id: data.id,
+              nom: data.nom,
+              prenom: data.prenom,
+              email: data.email,
+            }),
+          );
+
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
           navigate("/form");
         } else {
           setStatus("error");
@@ -31,7 +52,11 @@ export default function Signin() {
         setMessage("Impossible de contacter le serveur");
       });
   };
+<<<<<<< HEAD
   
+=======
+
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
   return (
     <div
       className="bg-[#2C3E50] min-h-screen flex items-center justify-center py-10"
@@ -97,7 +122,11 @@ export default function Signin() {
         <footer className="space-y-4">
           <button
             type="submit"
+<<<<<<< HEAD
             className="w-full py-3 text-sm font-bold text-white bg-[#2C3E50] rounded-2xl hover:border-none" 
+=======
+            className="w-full py-3 text-sm font-bold text-white bg-[#2C3E50] rounded-2xl hover:border-none"
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
           >
             Se connecter
           </button>

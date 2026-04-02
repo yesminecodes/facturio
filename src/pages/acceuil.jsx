@@ -4,9 +4,26 @@ import card2 from "../assets/card 6.webp";
 import card3 from "../assets/card 7.jpg";
 import avis from "../assets/avis.png";
 import user from "../assets/user.webp";
+<<<<<<< HEAD
 import { useNavigate } from "react-router-dom"; /*usenavigate permet de changer de page (naviguer) programmaticalement, sans utiliser un <Link> dans le JSX.*/
 
 const features = [
+=======
+import { useNavigate } from "react-router-dom";
+
+export default function Acceuil() {
+  const navigate = useNavigate();
+
+  const handleCreateDocument = () => {
+    const user = JSON.parse(localStorage.getItem("user")); /*convertir en objet js*/
+    if (user && user.id) {
+      navigate("/form");
+    } else {
+      navigate("/signin");
+    }
+  };
+  const features = [
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
     {
       title: "Création rapide",
       desc: "Créez vos devis et factures en seulement quelques clics.",
@@ -45,12 +62,20 @@ const features = [
 
   const temoignages = [
     {
+<<<<<<< HEAD
       name: "Sarah G.",
+=======
+      name: "Sarah M.",
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
       role: "Freelance",
       text: "“Une application simple et efficace. Je crée mes factures en quelques minutes.”",
     },
     {
+<<<<<<< HEAD
       name: "Adem Z.",
+=======
+      name: "Amine K.",
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
       role: "Entrepreneur",
       text: "“Les calculs automatiques m’ont fait gagner énormément de temps.”",
     },
@@ -61,6 +86,7 @@ const features = [
     },
   ];
 
+<<<<<<< HEAD
 export default function Acceuil() {
   const navigate = useNavigate(); /*On stocke la fonction renvoyée par useNavigate() (on l'appelle qu'une seule fois) dans une variable navigate ( on peut l'appeler quand on veut)*/
 
@@ -75,6 +101,8 @@ export default function Acceuil() {
     });
   };
 
+=======
+>>>>>>> a1dadf22b82c63d0f9d5bdb3a3fb667558f3fde8
   return (
     <section
       className="relative z-10 bg-white"
